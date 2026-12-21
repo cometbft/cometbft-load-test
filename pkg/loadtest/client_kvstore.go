@@ -114,7 +114,10 @@ func requiredKVStoreSuffixLen(maxTxCount uint64) (int, error) {
 }
 
 func (c *KVStoreClient) GenerateTx() ([]byte, error) {
-	k := append(c.keyPrefix, []byte(randStr(c.keySuffixLen))...)
-	v := []byte(randStr(c.valueLen))
-	return append(k, append([]byte("="), v...)...), nil
+	tx := make([]byte, 0, len(c.keyPrefix)+c.keySuffixLen+1+c.valueLen)
+	tx = append(tx, c.keyPrefix...)
+	tx = append(tx, randStr(c.keySuffixLen)...)
+	tx = append(tx, '=')
+	tx = append(tx, randStr(c.valueLen)...)
+	return tx, nil
 }
